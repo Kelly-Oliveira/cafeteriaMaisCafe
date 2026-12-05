@@ -12,8 +12,62 @@
   <link rel="preload" as="image" href="assets/menu/espresso.jpg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="estilo.css">
+  <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" media="print" onload="this.media='all';this.onload=null">
+  <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap"></noscript>
+  <style>
+    :root { color-scheme: dark; --fundo: #15120f; --texto: #f4eee5; --suave: #b5aa9a; --acento: #c9a56a; --serifa: "Cormorant Garamond", Georgia, serif; --sans: "Manrope", Arial, sans-serif; --margem: clamp(22px, 7.3vw, 112px); --ease: cubic-bezier(.2,.7,.1,1); }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; background: var(--fundo); }
+    body { margin: 0; background: var(--fundo); color: var(--texto); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-decoration: none; }
+    .topo { position: fixed; inset: 0 0 auto; z-index: 20; height: 88px; padding: 0 var(--margem); display: flex; align-items: center; justify-content: space-between; background: transparent; }
+    .topo::after, .topo::before { content: ""; position: absolute; inset-inline: -4vw; pointer-events: none; background-repeat: no-repeat; background-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; -webkit-mask-size: 100% 100%; mask-size: 100% 100%; }
+    .topo::after { z-index: 0; inset-block: 0 -27px; background: linear-gradient(180deg, rgb(63 45 31 / 95%), rgb(55 39 27 / 88%)); -webkit-mask-image: url("assets/header-wave-shadow.svg"); mask-image: url("assets/header-wave-shadow.svg"); }
+    .topo::before { z-index: 1; inset-block: 0 -17px; background: linear-gradient(180deg, rgb(116 84 58 / 97%), rgb(92 66 45 / 95%)); -webkit-mask-image: url("assets/header-wave.svg"); mask-image: url("assets/header-wave.svg"); backdrop-filter: blur(16px); }
+    .topo > * { position: relative; z-index: 2; }
+    .marca { display: inline-flex; align-items: center; gap: 11px; color: var(--acento); font: 500 14px var(--serifa); letter-spacing: .16em; }
+    .marca i { font-style: normal; }
+    .marca-simbolo { width: 34px; height: 34px; border-radius: 50%; object-fit: cover; object-position: center 27%; }
+    .topo nav { display: flex; align-items: center; gap: clamp(20px, 3vw, 48px); color: rgb(244 238 229 / 78%); font-size: 14px; letter-spacing: .06em; }
+    .menu-toggle { display: none; }
+    .filme { height: 420vh; position: relative; background: #0b0907; }
+    .filme-sticky { position: sticky; top: 0; width: 100%; height: 100svh; overflow: hidden; isolation: isolate; }
+    .filme-video { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; opacity: .76; transform: scale(1.025); }
+    .filme-sombra { position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgb(12 9 7 / 75%) 0%, rgb(12 9 7 / 38%) 48%, rgb(12 9 7 / 14%) 100%), linear-gradient(0deg, rgb(12 9 7 / 45%), transparent 30%, rgb(12 9 7 / 15%)); }
+    .filme-chamada { position: absolute; inset: 0 auto 0 var(--margem); width: min(660px, calc(100% - var(--margem) * 2)); display: flex; flex-direction: column; align-items: flex-start; justify-content: center; opacity: 0; transform: translateY(24px); filter: blur(5px); transition: opacity .65s var(--ease), transform .8s var(--ease), filter .8s var(--ease); pointer-events: none; }
+    .filme-chamada.ativo { opacity: 1; transform: none; filter: none; }
+    .filme-chamada--meio { left: auto; right: var(--margem); text-align: right; align-items: flex-end; }
+    .filme-chamada--final { justify-content: flex-end; padding-bottom: 16vh; }
+    .sobretitulo { color: var(--acento); font-size: 10px; font-weight: 600; letter-spacing: .24em; }
+    .filme h1, .filme h2 { margin: 24px 0 16px; font: 400 clamp(54px, 7.6vw, 112px)/.98 var(--serifa); letter-spacing: -.055em; }
+    .filme h1 em, .filme h2 em { color: var(--acento); font-weight: 400; }
+    .filme-chamada p { max-width: 350px; color: rgb(244 238 229 / 78%); font-size: 15px; line-height: 1.7; }
+    .filme-chamada--final h2 { font-size: clamp(48px, 6.6vw, 92px); }
+    .filme-rodape { position: absolute; bottom: 32px; left: var(--margem); right: var(--margem); display: flex; align-items: center; justify-content: space-between; color: rgb(244 238 229 / 63%); font-size: 9px; letter-spacing: .17em; }
+    .linha-scroll { position: absolute; left: 50%; bottom: 0; width: 1px; height: 40px; background: linear-gradient(var(--acento), transparent); transform: translateY(-5px); }
+    @media (max-width: 760px) {
+      :root { --margem: 22px; }
+      .topo { height: 70px; }
+      .topo nav { display: none; position: absolute; top: 70px; left: 0; right: 0; padding: 22px var(--margem) 28px; background: rgb(21 18 15 / 96%); flex-direction: column; align-items: flex-start; gap: 23px; }
+      .topo nav.aberto { display: flex; }
+      .menu-toggle { display: grid; gap: 6px; border: 0; background: none; padding: 10px 0 10px 10px; }
+      .menu-toggle span { display: block; width: 23px; height: 1px; background: var(--acento); }
+      .filme { height: 360vh; }
+      .filme-video { object-position: 56% center; }
+      .filme-sombra { background: linear-gradient(0deg, rgb(12 9 7 / 66%), rgb(12 9 7 / 14%) 65%), linear-gradient(90deg, rgb(12 9 7 / 35%), transparent); }
+      .filme-chamada { left: var(--margem); right: var(--margem); bottom: 13vh; top: auto; width: auto; justify-content: flex-end; min-height: 50vh; }
+      .filme-chamada--meio { text-align: left; align-items: flex-start; }
+      .filme h1, .filme h2 { font-size: clamp(52px, 14vw, 78px); }
+      .filme-chamada p { font-size: 14px; }
+      .filme-rodape { bottom: 26px; font-size: 8px; }
+      .linha-scroll { left: 52%; height: 30px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; } }
+  </style>
+  <link rel="preload" as="style" href="estilo.css">
+  <link rel="stylesheet" href="estilo.css" media="print" onload="this.media='all';this.onload=null">
+  <noscript><link rel="stylesheet" href="estilo.css"></noscript>
 </head>
 <body>
   <header class="topo">
