@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15120f">
+  <meta name="description" content="Mais Café. Uma pausa para apreciar o café e conhecer nossa cafeteria em São Paulo.">
+  <meta property="og:title" content="Mais Café | Uma pausa bem servida">
+  <meta property="og:description" content="Seu próximo café merece tempo. Venha conhecer o Mais Café em São Paulo.">
+  <meta property="og:image" content="assets/logo.jpg">
+  <title>Mais Café | Uma pausa bem servida</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <header class="topo">
+    <a class="marca" href="#inicio" aria-label="Mais Café, início">
+      <img src="assets/logo.jpg" alt="" class="marca-simbolo">
+      <span>MAIS <i>CAFÉ</i></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#casa">A casa</a>
+      <a href="#cafe">O café</a>
+      <a href="#menu">Menu</a>
+      <a href="#visite">Visite</a>
+      <a class="nav-cta" href="#contato">Fale com a gente <span>↗</span></a>
+    </nav>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main>
+    <section class="filme" id="inicio" aria-label="Mais Café">
+      <div class="filme-sticky">
+        <video class="filme-video" muted playsinline preload="metadata" poster="assets/logo.jpg" aria-hidden="true">
+          <source src="assets/making-coffee.mp4" type="video/mp4">
+        </video>
+        <div class="filme-sombra"></div>
+        <div class="filme-chamada" data-frase="0">
+          <span class="sobretitulo">CAFETERIA PREMIUM · SÃO PAULO</span>
+          <h1>Grãos selecionados.<br>Café <em>excepcional.</em></h1>
+          <p>Uma seleção cuidadosa para quem quer ir além do café de todo dia.</p>
+        </div>
+        <div class="filme-chamada filme-chamada--meio" data-frase="1">
+          <span class="sobretitulo">UMA EXPERIÊNCIA IMERSIVA</span>
+          <h2>Descubra o que há<br>por trás de um <em>grande café.</em></h2>
+          <p>Aroma, sabor e preparo revelam como reconhecer um café de extrema qualidade.</p>
+        </div>
+        <div class="filme-chamada filme-chamada--final" data-frase="2">
+          <span class="sobretitulo">VENHA SENTIR POR VOCÊ</span>
+          <h2>Prove. Descubra.<br><em>Encante-se.</em></h2>
+          <p>Uma visita para sentir a diferença de um café premium em cada detalhe.</p>
+        </div>
+        <div class="filme-rodape"><span>ROLE PARA SENTIR O RITMO</span><span class="linha-scroll"></span><span>01 — 03</span></div>
+      </div>
+    </section>
+
+    <section class="secao casa" id="casa">
+      <img class="casa-foto" src="assets/casa-graos.jpg" alt="Grãos de café e café moído caindo em uma composição dramática" loading="lazy">
+      <div class="secao-numero">01 <span>— A CASA</span></div>
+      <div class="casa-conteudo">
+        <p class="sobretitulo">UM BOM CAFÉ MUDA O COMPASSO</p>
+        <h2>Entre. O resto<br>pode <em>esperar.</em></h2>
+        <div class="casa-final">
+          <span class="ornamento" aria-hidden="true">✳</span>
+          <p>O Mais Café é um convite para sair um pouco da pressa. Escolha sua mesa, sinta o aroma no ar e aproveite o momento, uma xícara de cada vez.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="secao cafe" id="cafe">
+      <video class="cafe-imagem" muted autoplay loop playsinline preload="metadata" aria-label="Detalhe do preparo de café">
+        <source src="assets/making-coffee.mp4" type="video/mp4">
+      </video>
+      <div class="cafe-texto">
+        <div class="secao-numero">02 <span>— O RITUAL</span></div>
+        <p class="sobretitulo">DO PRIMEIRO AROMA AO ÚLTIMO GOLE</p>
+        <h2>Feito para<br>ser <em>apreciado.</em></h2>
+        <p class="texto-corpo">O café pede atenção aos detalhes e espaço para ser descoberto. Passe por aqui, escolha o seu e deixe a pausa acontecer.</p>
+      </div>
+    </section>
+
+    <section class="menu-cafes" id="menu">
+      <header class="menu-cabecalho">
+        <div class="secao-numero">03 <span>— MENU DE CAFÉS</span></div>
+        <p class="sobretitulo">QUENTES, FRIOS, FEITOS PARA DESCOBRIR</p>
+        <h2>Encontre seu<br><em>próximo favorito.</em></h2>
+      </header>
+
+      <div class="menu-explorador">
+        <div class="menu-categorias">
+          <div class="menu-lista" role="group" aria-label="Cafés quentes">
+            <p class="menu-grupo-titulo">QUENTES</p>
+            <button class="menu-item ativo" type="button" data-cafe="espresso" aria-pressed="true"><span class="menu-item-nome">Espresso</span></button>
+            <button class="menu-item" type="button" data-cafe="cappuccino" aria-pressed="false"><span class="menu-item-nome">Cappuccino</span></button>
+            <button class="menu-item" type="button" data-cafe="flat-white" aria-pressed="false"><span class="menu-item-nome">Flat white</span></button>
+            <button class="menu-item" type="button" data-cafe="mocha" aria-pressed="false"><span class="menu-item-nome">Mocha</span></button>
+            <button class="menu-item" type="button" data-cafe="coado-v60" aria-pressed="false"><span class="menu-item-nome">Coado V60</span></button>
+          </div>
+
+          <div class="menu-lista" role="group" aria-label="Cafés gelados">
+            <p class="menu-grupo-titulo">GELADOS</p>
+            <button class="menu-item" type="button" data-cafe="iced-latte" aria-pressed="false"><span class="menu-item-nome">Iced latte</span></button>
+            <button class="menu-item" type="button" data-cafe="cold-brew" aria-pressed="false"><span class="menu-item-nome">Cold brew</span></button>
+            <button class="menu-item" type="button" data-cafe="espresso-tonica" aria-pressed="false"><span class="menu-item-nome">Espresso tônica</span></button>
+            <button class="menu-item" type="button" data-cafe="iced-mocha" aria-pressed="false"><span class="menu-item-nome">Iced mocha</span></button>
+            <button class="menu-item" type="button" data-cafe="affogato" aria-pressed="false"><span class="menu-item-nome">Affogato</span></button>
+          </div>
+        </div>
+
+        <div class="menu-palco" aria-live="polite" aria-atomic="true">
+          <img class="menu-foto" src="assets/menu/espresso.jpg" alt="Espresso em xícara de cerâmica sobre superfície escura" loading="lazy">
+          <div class="menu-palco-sombra"></div>
+          <div class="menu-detalhe">
+            <h3>Espresso</h3>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="visite" id="visite">
+      <img class="visite-foto" src="https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=2200&q=85" alt="Xícara branca de espresso sobre uma mesa de madeira escura, iluminada suavemente" loading="lazy">
+      <div class="visite-conteudo">
+        <div class="secao-numero">04 <span>— O CONVITE</span></div>
+        <p class="sobretitulo">SÃO PAULO, SP</p>
+        <h2><span>Uma mesa.</span><span>Um café.</span><em>Seu tempo.</em></h2>
+        <p>Tem dias que pedem uma pausa. Faça a sua no Mais Café.</p>
+      </div>
+      <span class="visite-nota">MAIS CAFÉ · SÃO PAULO</span>
+      <a class="foto-credit" href="https://unsplash.com/pt-br/fotografias/caneca-de-cafe-de-ceramica-branca-com-capuccino-6cY1xBGn9ZI" target="_blank" rel="noreferrer">Foto via Unsplash ↗</a>
+    </section>
+
+    <section class="contato" id="contato">
+      <div class="contato-cabecalho">
+        <div class="secao-numero">05 <span>— FALE COM A GENTE</span></div>
+        <h2>Até já,<br><em>talvez hoje.</em></h2>
+      </div>
+      <div class="contato-info">
+        <p>Quer perguntar algo antes de vir? Escreva para nós ou mande uma mensagem.</p>
+        <form class="form-contato">
+          <label>Seu nome<input name="nome" autocomplete="name" required></label>
+          <label>Seu e-mail<input name="email" type="email" autocomplete="email" required></label>
+          <label class="mensagem-label">O que gostaria de saber?<textarea name="mensagem" rows="3"></textarea></label>
+          <input type="text" name="_honey" class="honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="botao" type="submit">Enviar mensagem <span>↗</span></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <div class="rodape-grade">
+      <div class="rodape-marca">
+        <a class="marca" href="#inicio"><img src="assets/logo.jpg" alt="" class="marca-simbolo"><span>MAIS <i>CAFÉ</i></span></a>
+        <p>Grãos selecionados.<br>Café para apreciar com tempo.</p>
+        <span class="rodape-cidade">SÃO PAULO · SP</span>
+      </div>
+
+      <nav class="rodape-links" aria-label="Links do rodapé">
+        <h2>Explore</h2>
+        <a href="#casa">A casa</a>
+        <a href="#menu">Menu de cafés</a>
+        <a href="#visite">Visite</a>
+      </nav>
+
+      <div class="rodape-contato">
+        <h2>Contato</h2>
+        <a href="mailto:contato@maiscafe.com.br">E-mail <span>↗</span></a>
+        <a href="https://wa.me/5511999999999?text=Ol%C3%A1%21%20Quero%20conhecer%20o%20Mais%20Caf%C3%A9." target="_blank" rel="noreferrer">WhatsApp <span>↗</span></a>
+      </div>
+
+      <aside class="google-mock" aria-label="Prévia fictícia do Perfil da Empresa no Google">
+        <div class="google-mock-topo">
+          <span class="google-mock-simbolo" aria-hidden="true">M</span>
+          <span>PRÉVIA FICTÍCIA<br>PERFIL DA EMPRESA NO GOOGLE</span>
+        </div>
+        <div class="google-mock-mapa" aria-label="Mapa ilustrativo de São Paulo">
+          <span class="mapa-pino" aria-hidden="true"><i></i></span>
+          <span class="mapa-legenda">MAPA ILUSTRATIVO · SÃO PAULO</span>
+        </div>
+        <div class="google-mock-info">
+          <h2>Mais Café</h2>
+          <p>Cafeteria premium · São Paulo, SP</p>
+          <a href="#visite">Conheça a cafeteria <span>↗</span></a>
+        </div>
+      </aside>
+    </div>
+    <div class="rodape-base">
+      <span>© <span data-ano></span> Mais Café</span>
+      <span>Uma pausa bem servida</span>
+      <a href="#inicio">Voltar ao início ↑</a>
+    </div>
+  </footer>
+
+  <a class="whats-flutuante" href="https://wa.me/5511999999999?text=Ol%C3%A1%21%20Quero%20conhecer%20o%20Mais%20Caf%C3%A9." target="_blank" rel="noreferrer" aria-label="Conversar com o Mais Café pelo WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5A11.8 11.8 0 0 0 12.1 0C5.5 0 .2 5.3.2 11.9c0 2.1.5 4.1 1.6 5.9L0 24l6.4-1.7a12 12 0 0 0 5.7 1.4h.1c6.5 0 11.8-5.3 11.8-11.9 0-3.1-1.2-6-3.5-8.3ZM12.1 21.7a10 10 0 0 1-5.1-1.4l-.4-.2-3.8 1 1-3.7-.3-.4a9.8 9.8 0 0 1-1.5-5.2 10.1 10.1 0 0 1 17.2-7.1 9.9 9.9 0 0 1 2.9 7.1c0 5.5-4.5 9.9-10 9.9Zm5.5-7.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.2-.2.3-.7.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.8-.7-1.4-1.7-1.5-2-.2-.3 0-.4.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.7 1.2 2.9c.1.2 2 3 4.8 4.2.7.3 1.2.5 1.6.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3Z"/></svg>
+  </a>
+  <script src="app.js" defer></script>
+</body>
+</html>

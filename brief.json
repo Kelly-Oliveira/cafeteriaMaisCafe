@@ -1,0 +1,42 @@
+{
+  "nome": "Mais Café",
+  "slug": "mais-cafe",
+  "negocio": "Cafeteria premium em São Paulo",
+  "publico": "Pessoas que procuram uma pausa para apreciar café e uma boa visita",
+  "identidade": {
+    "cores": {
+      "fundo": "#15120f",
+      "texto": "#f4eee5",
+      "acento": "#c9a56a"
+    },
+    "fontes": {
+      "titulo": "Fraunces",
+      "texto": "Inter Tight"
+    },
+    "clima": ["clean", "premium", "acolhedor"],
+    "tema": "escuro"
+  },
+  "logo": "assets/logo.jpg",
+  "copy": {
+    "frase_abertura": "Grãos selecionados. Café excepcional.",
+    "diferenciais": ["pausa para apreciar o café", "convite para conhecer a cafeteria"],
+    "textos_prontos": "",
+    "depoimentos_reais": []
+  },
+  "referencias": [],
+  "whatsapp": {
+    "numero": "5511999999999",
+    "mensagem": "Olá! Quero conhecer o Mais Café."
+  },
+  "email_contato": "contato@maiscafe.com.br",
+  "secoes": ["sobre", "café", "menu de cafés", "visite", "contato"],
+  "conceito": "A pausa do café como uma cena: do primeiro fio de vapor ao convite para entrar.",
+  "midia": {
+    "video_hero": "assets/making-coffee.mp4",
+    "origem": "arquivo fornecido pelo usuário; usado sem geração paga",
+    "foto_visita": {
+      "url": "https://images.unsplash.com/photo-1510707577719-ae7c14805e3a?auto=format&fit=crop&w=2200&q=85",
+      "credito": "Unsplash"
+    }
+  }
+}
