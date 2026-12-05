@@ -13,6 +13,7 @@ const mime = {
   '.png': 'image/png',
   '.svg': 'image/svg+xml',
   '.mp4': 'video/mp4',
+  '.webm': 'video/webm',
 };
 
 http.createServer((req, res) => {
@@ -27,7 +28,7 @@ http.createServer((req, res) => {
   const size = fs.statSync(file).size;
   const type = mime[path.extname(file).toLowerCase()] || 'application/octet-stream';
   const range = req.headers.range;
-  if (range && type === 'video/mp4') {
+  if (range && type.startsWith('video/')) {
     const match = /^bytes=(\d*)-(\d*)$/.exec(range);
     if (!match) { res.writeHead(416, { 'Content-Range': `bytes */${size}` }).end(); return; }
     const start = match[1] ? Number(match[1]) : Math.max(0, size - Number(match[2]));
@@ -47,7 +48,7 @@ http.createServer((req, res) => {
   res.writeHead(200, {
     'Content-Type': type,
     'Content-Length': size,
-    'Accept-Ranges': type === 'video/mp4' ? 'bytes' : 'none',
+    'Accept-Ranges': type.startsWith('video/') ? 'bytes' : 'none',
   });
   if (req.method === 'HEAD') res.end();
   else fs.createReadStream(file).pipe(res);

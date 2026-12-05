@@ -2,6 +2,11 @@
   const video = document.querySelector('.filme-video');
   const filme = document.querySelector('.filme');
   const chamadas = [...document.querySelectorAll('.filme-chamada')];
+  const duracaoVideo = () => {
+    const carregada = video?.duration;
+    const fallback = Number(video?.dataset.duration) || 0;
+    return Number.isFinite(carregada) && carregada > 0 ? carregada : fallback;
+  };
   const prefersReduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let alvo = 0;
   let atual = 0;
@@ -18,9 +23,10 @@
     alvo = p;
     atual += (alvo - atual) * (prefersReduced ? 1 : .16);
     if (Math.abs(alvo - atual) < .001) atual = alvo;
-    if (video && Number.isFinite(video.duration) && video.duration > 0) {
-      const tempo = Math.max(0, Math.min(video.duration - .04, atual * video.duration));
-      if (Math.abs(video.currentTime - tempo) > .045) {
+    const duracao = duracaoVideo();
+    if (video && duracao > 0) {
+      const tempo = Math.max(0, Math.min(duracao - .04, atual * duracao));
+      if (!video.seeking && Math.abs(video.currentTime - tempo) > .06) {
         try { video.currentTime = tempo; } catch (_) { /* metadata ainda pode estar carregando */ }
       }
     }
@@ -38,6 +44,9 @@
   addEventListener('scroll', agendar, { passive: true });
   addEventListener('resize', agendar);
   video?.addEventListener('loadedmetadata', agendar);
+  video?.addEventListener('durationchange', agendar);
+  video?.addEventListener('canplay', agendar);
+  video?.addEventListener('seeked', agendar);
   agendar();
 
   const topo = document.querySelector('.topo');
